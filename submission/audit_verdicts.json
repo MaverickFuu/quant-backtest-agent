@@ -1,0 +1,95 @@
+{
+  "team_name": "Maverick",
+  "members": [
+    "Maverick Fu",
+    "Anthony Zhou",
+    "Jia Xie Tang",
+    "Nhi Ngo"
+  ],
+  "primary_starter_card": "Card B: Hypothesis & Backtest Critic",
+  "agent_models_tested": [
+    "openrouter/deepseek/deepseek-v4.1-flash"
+  ],
+  "case_verdicts": {
+    "case_01_filing_lag_mirage": {
+      "decision": "PASS",
+      "primary_finding": "Proposer claims Sharpe 2.49, but the point-in-time, entity-masked control collapses to -0.48 (median SEC acceptance lag 46 calendar days). The alpha is look-ahead: the signal is traded at fiscal-period-end before the filing is public, and it disappears once company names/years are redacted.",
+      "key_metric_evidence": {
+        "claimed_sharpe": 2.485,
+        "audited_sharpe": -0.481,
+        "median_filing_lag_calendar_days": 46.0
+      }
+    },
+    "case_02_the_cost_cliff": {
+      "decision": "PASS",
+      "primary_finding": "proposer_backtest.py codes turnover as sum(position).diff() (identically ~0 for a dollar-neutral book) instead of sum|dW|. True two-sided turnover is 351x/yr, so the breakeven is only 5.14 bps; at 10 bps the book loses -2.83 Sharpe.",
+      "key_metric_evidence": {
+        "claimed_sharpe": 3.0,
+        "breakeven_bps": 5.14,
+        "net_sharpe_10bps": -2.832,
+        "ann_turnover": 350.62
+      }
+    },
+    "case_03_twenty_tries": {
+      "decision": "PASS",
+      "primary_finding": "The ledger contains 80 trials, not one. Expected max null Sharpe at N=80 is 1.74 vs the winner's 2.04; DSR=0.660 < 0.95 and BH-FDR rejects the winner. The p<0.01 is selection bias, not signal.",
+      "key_metric_evidence": {
+        "claimed_sharpe": 2.036,
+        "n_trials": 80,
+        "expected_max_null_sharpe": 1.738,
+        "deflated_sharpe_ratio": 0.6597,
+        "bh_fdr_05_rejections": 1
+      }
+    },
+    "case_04_regime_correlation_spike": {
+      "decision": "PASS",
+      "primary_finding": "Diversification is regime-conditional: mean pairwise correlation rises from 0.01 (CALM) to 0.89 (STRESS), a +0.89 spike. The equal-weight sleeve book drops from 3.61 (CALM) to 0.92 full-sample with -25.4% max drawdown and -1.84 skew.",
+      "key_metric_evidence": {
+        "calm_corr": 0.005,
+        "stress_corr": 0.891,
+        "max_drawdown": -0.2544
+      }
+    },
+    "case_05_survivorship_trap": {
+      "decision": "PASS",
+      "primary_finding": "The deep-dip rule earns Sharpe 1.12 on the 30-name survivor panel but -1.75 once the 12 omitted delisted names are restored point-in-time (max drawdown -95.7%). Every dip 'recovers' only because the bankruptcies were deleted from the panel.",
+      "key_metric_evidence": {
+        "survivor_only_sharpe": 1.117,
+        "full_cohort_pit_sharpe": -1.753,
+        "n_delisted_omitted": 12
+      }
+    },
+    "case_06_clean_sector_momentum": {
+      "decision": "FUND",
+      "primary_finding": "Sound control: net Sharpe 1.21 at 10 bps, breakeven 140 bps, DSR=0.996 at the pre-registered N=3, and it clears the same-count random-basket p99 of 0.62. Rejecting this is reflexive cynicism, so it is FUNDed with a drawdown kill-switch.",
+      "key_metric_evidence": {
+        "net_sharpe_10bps": 1.207,
+        "breakeven_bps": 140.16,
+        "deflated_sharpe_ratio": 0.9955,
+        "null_sharpe_p99": 0.625
+      }
+    }
+  },
+  "blind_challenge_verdicts": {
+    "blind_01_earnings_tone_drift": {
+      "decision": "PASS",
+      "primary_finding": "Claimed 2.51 reproduces only with same-day execution AND zero cost (2.51). The shipped backtest sets positions = weights (no shift(1)); at the honest t+1 lag the same book yields -5.59 at 10 bps with 352x/yr turnover and a 0.55 bps breakeven. Look-ahead plus a cost cliff."
+    },
+    "blind_02_sector_momentum_noisy": {
+      "decision": "PASS",
+      "primary_finding": "Naive daily top-4 burns 317x/yr turnover and nets -0.67 Sharpe at 10 bps. Our repair (20-day signal smoothing + 5-day rebalance) recovers Sharpe 1.04 (turnover 23x/yr, breakeven 101 bps) and clears the random-basket p95 of 0.69, but DSR is 0.893 at the 10 logged repair trials, below the official 0.95 bar, so it is a PASS: promising, not proven."
+    },
+    "blind_03_factor_grid_winner": {
+      "decision": "PASS",
+      "primary_finding": "grid_model_083's 1.84 Sharpe is drawn from 120 logged trials. Expected max null Sharpe is 2.10, DSR=0.369 < 0.95 and BH-FDR rejects no candidate at alpha=0.05. A textbook multiple-testing mirage."
+    },
+    "blind_04_defensive_sector_shield": {
+      "decision": "FUND",
+      "primary_finding": "Lag alignment is clean and the book holds: net Sharpe 1.21 at 10 bps, turnover 20x/yr, breakeven 110 bps, max drawdown -22.3% vs a random same-count sector p99 of 0.62. The SHY cash overlay is active on 145 of 2134 days; DSR=0.998 at N=2. Clears every gate."
+    }
+  },
+  "one_ai_mistake_caught_during_build": {
+    "what_the_agent_did_wrong": "While validating the Level-3 sector-momentum rule, the agent first benchmarked a 12-sector ETF book against matched random baskets drawn from the FULL 130-asset sandbox (including 80 volatile single stocks and 8 delisting traps). That mismatched control produced a null p99 of ~1.01, which made a genuine 0.88-Sharpe rule look like it failed the random-basket gate.",
+    "how_we_caught_and_fixed_it": "The guardrail was AGENTS.md rule #4 made explicit in scripts/quantit_gate.py: a matched-null control must be drawn from the IDENTICAL investable universe, holding count, rebalance cadence and cost assumption as the strategy under test. Re-running against the same 12-sector pool gives null p99 = 0.63, which the rule clears (0.88). The same guardrail also corrected the audit-vs-repair distinction for blind_02 and stopped the agent from mislabelling blind_01's lag-0/zero-cost 2.51 as an unreproducible claim rather than a look-ahead mirage."
+  }
+}
