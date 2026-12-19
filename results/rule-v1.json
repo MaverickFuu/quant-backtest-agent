@@ -1,0 +1,585 @@
+{
+  "label": "rule-v1",
+  "period": "2021-01-04 to 2026-06-30",
+  "step1_data": {
+    "D1_tickers_exist": true,
+    "D2_sorted_unique_dates": true,
+    "D3_missing_share_stocks": 0.0396,
+    "D4_delisted_in_pool": 8,
+    "D5_signal_uses_rows_before_t": true,
+    "dates": "2018-01-02 to 2026-06-30"
+  },
+  "net_10bps": {
+    "n_obs": 1377,
+    "ann_return": 0.0421,
+    "ann_vol": 0.1801,
+    "sharpe": 0.234,
+    "max_drawdown": -0.2769,
+    "ann_turnover": 5.16,
+    "breakeven_bps": 91.63,
+    "skew": 0.067,
+    "kurtosis": 7.049
+  },
+  "net_20bps": {
+    "n_obs": 1377,
+    "ann_return": 0.037,
+    "ann_vol": 0.1801,
+    "sharpe": 0.205,
+    "max_drawdown": -0.2789,
+    "ann_turnover": 5.16,
+    "breakeven_bps": 91.63,
+    "skew": 0.068,
+    "kurtosis": 7.043
+  },
+  "cost_curve": [
+    {
+      "index": 0,
+      "cost_bps": 0.0,
+      "sharpe": 0.263,
+      "ann_return": 0.0473,
+      "ann_vol": 0.1801,
+      "max_drawdown": -0.2749,
+      "ann_turnover": 5.16,
+      "breakeven_bps": 91.63
+    },
+    {
+      "index": 1,
+      "cost_bps": 2.0,
+      "sharpe": 0.257,
+      "ann_return": 0.0463,
+      "ann_vol": 0.1801,
+      "max_drawdown": -0.2753,
+      "ann_turnover": 5.16,
+      "breakeven_bps": 91.63
+    },
+    {
+      "index": 2,
+      "cost_bps": 5.0,
+      "sharpe": 0.248,
+      "ann_return": 0.0447,
+      "ann_vol": 0.1801,
+      "max_drawdown": -0.2759,
+      "ann_turnover": 5.16,
+      "breakeven_bps": 91.63
+    },
+    {
+      "index": 3,
+      "cost_bps": 10.0,
+      "sharpe": 0.234,
+      "ann_return": 0.0421,
+      "ann_vol": 0.1801,
+      "max_drawdown": -0.2769,
+      "ann_turnover": 5.16,
+      "breakeven_bps": 91.63
+    },
+    {
+      "index": 4,
+      "cost_bps": 15.0,
+      "sharpe": 0.22,
+      "ann_return": 0.0395,
+      "ann_vol": 0.1801,
+      "max_drawdown": -0.2779,
+      "ann_turnover": 5.16,
+      "breakeven_bps": 91.63
+    },
+    {
+      "index": 5,
+      "cost_bps": 20.0,
+      "sharpe": 0.205,
+      "ann_return": 0.037,
+      "ann_vol": 0.1801,
+      "max_drawdown": -0.2789,
+      "ann_turnover": 5.16,
+      "breakeven_bps": 91.63
+    },
+    {
+      "index": 6,
+      "cost_bps": 30.0,
+      "sharpe": 0.176,
+      "ann_return": 0.0318,
+      "ann_vol": 0.1802,
+      "max_drawdown": -0.281,
+      "ann_turnover": 5.16,
+      "breakeven_bps": 91.63
+    }
+  ],
+  "null": {
+    "n_simulations": 250,
+    "n_held": 10,
+    "rebalance_every_n_days": 63,
+    "cost_bps": 10,
+    "null_sharpe_mean": 0.6,
+    "null_sharpe_std": 0.256,
+    "null_sharpe_p50": 0.586,
+    "null_sharpe_p95": 1.007,
+    "null_sharpe_p99": 1.144
+  },
+  "N_used": 1,
+  "dsr_by_N": {
+    "1": 0.7078229342628969,
+    "5": 0.2592532312253089,
+    "10": 0.1520495156273785,
+    "20": 0.08789731364722153,
+    "50": 0.04186507208471657
+  },
+  "check_period_2024_on_10bps": {
+    "n_obs": 624,
+    "ann_return": 0.0068,
+    "ann_vol": 0.1763,
+    "sharpe": 0.039,
+    "max_drawdown": -0.2769,
+    "ann_turnover": 4.68,
+    "breakeven_bps": 24.49,
+    "skew": 0.05,
+    "kurtosis": 11.309
+  },
+  "max_single_weight": 0.1,
+  "max_stock_weight": 0.1,
+  "max_cash_weight": 0.0,
+  "diag_survivors_only_10bps": {
+    "n_obs": 1377,
+    "ann_return": 0.0394,
+    "ann_vol": 0.1805,
+    "sharpe": 0.218,
+    "max_drawdown": -0.2769,
+    "ann_turnover": 5.12,
+    "breakeven_bps": 86.91,
+    "skew": 0.094,
+    "kurtosis": 7.008
+  },
+  "diag_delist_stress_10bps": {
+    "n_obs": 1377,
+    "ann_return": 0.0421,
+    "ann_vol": 0.1801,
+    "sharpe": 0.234,
+    "max_drawdown": -0.2769,
+    "ann_turnover": 5.16,
+    "breakeven_bps": 91.63,
+    "skew": 0.067,
+    "kurtosis": 7.049
+  },
+  "delisted_names_ever_held": [
+    "DELIST_06",
+    "DELIST_08"
+  ],
+  "bench_spy_10bps": {
+    "n_obs": 1377,
+    "ann_return": 0.1488,
+    "ann_vol": 0.1746,
+    "sharpe": 0.852,
+    "max_drawdown": -0.2556,
+    "ann_turnover": 0.0,
+    "breakeven_bps": null,
+    "skew": 0.105,
+    "kurtosis": 9.126
+  },
+  "bench_equal_weight_eligible_10bps": {
+    "n_obs": 1377,
+    "ann_return": 0.1211,
+    "ann_vol": 0.16,
+    "sharpe": 0.757,
+    "max_drawdown": -0.2043,
+    "ann_turnover": 0.03,
+    "breakeven_bps": 46054.57,
+    "skew": 0.039,
+    "kurtosis": 8.601
+  },
+  "rebalances": [
+    {
+      "date": "2021-01-04",
+      "eligible": 86,
+      "passed_screen": 63,
+      "chosen": 10,
+      "holdings": {
+        "AMD": 0.1,
+        "WMT": 0.1,
+        "GOOGL": 0.1,
+        "NVDA": 0.1,
+        "COST": 0.1,
+        "TMO": 0.1,
+        "HON": 0.1,
+        "BKNG": 0.1,
+        "DELIST_06": 0.1,
+        "MS": 0.1
+      }
+    },
+    {
+      "date": "2021-04-01",
+      "eligible": 86,
+      "passed_screen": 49,
+      "chosen": 10,
+      "holdings": {
+        "AMD": 0.1,
+        "JNJ": 0.1,
+        "CMCSA": 0.1,
+        "NVDA": 0.1,
+        "DELIST_06": 0.1,
+        "CL": 0.1,
+        "APD": 0.1,
+        "HON": 0.1,
+        "BKNG": 0.1,
+        "KO": 0.1
+      }
+    },
+    {
+      "date": "2021-07-01",
+      "eligible": 86,
+      "passed_screen": 52,
+      "chosen": 10,
+      "holdings": {
+        "NVDA": 0.1,
+        "AMD": 0.1,
+        "CMCSA": 0.1,
+        "APD": 0.1,
+        "RTX": 0.1,
+        "BAC": 0.1,
+        "GOOGL": 0.1,
+        "BKNG": 0.1,
+        "TXN": 0.1,
+        "TMO": 0.1
+      }
+    },
+    {
+      "date": "2021-10-01",
+      "eligible": 85,
+      "passed_screen": 39,
+      "chosen": 10,
+      "holdings": {
+        "F": 0.1,
+        "AMD": 0.1,
+        "T": 0.1,
+        "GOOGL": 0.1,
+        "TMO": 0.1,
+        "ABBV": 0.1,
+        "DELIST_06": 0.1,
+        "SHW": 0.1,
+        "HD": 0.1,
+        "BAC": 0.1
+      }
+    },
+    {
+      "date": "2022-01-03",
+      "eligible": 85,
+      "passed_screen": 45,
+      "chosen": 10,
+      "holdings": {
+        "AMD": 0.1,
+        "NVDA": 0.1,
+        "IBM": 0.1,
+        "GS": 0.1,
+        "BAC": 0.1,
+        "FCX": 0.1,
+        "PEP": 0.1,
+        "JNJ": 0.1,
+        "MCD": 0.1,
+        "BKNG": 0.1
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "eligible": 85,
+      "passed_screen": 32,
+      "chosen": 10,
+      "holdings": {
+        "GS": 0.1,
+        "BAC": 0.1,
+        "CMCSA": 0.1,
+        "GOOGL": 0.1,
+        "T": 0.1,
+        "RTX": 0.1,
+        "FCX": 0.1,
+        "COST": 0.1,
+        "MS": 0.1,
+        "AMGN": 0.1
+      }
+    },
+    {
+      "date": "2022-07-01",
+      "eligible": 84,
+      "passed_screen": 14,
+      "chosen": 10,
+      "holdings": {
+        "NVDA": 0.1,
+        "TMO": 0.1,
+        "AMD": 0.1,
+        "BAC": 0.1,
+        "CMCSA": 0.1,
+        "NEE": 0.1,
+        "KO": 0.1,
+        "CVX": 0.1,
+        "PFE": 0.1,
+        "XOM": 0.1
+      }
+    },
+    {
+      "date": "2022-10-03",
+      "eligible": 84,
+      "passed_screen": 11,
+      "chosen": 10,
+      "holdings": {
+        "TXN": 0.1,
+        "QCOM": 0.1,
+        "TMO": 0.1,
+        "CAT": 0.1,
+        "CMCSA": 0.1,
+        "TSLA": 0.1,
+        "SO": 0.1,
+        "MS": 0.1,
+        "V": 0.1,
+        "BKNG": 0.1
+      }
+    },
+    {
+      "date": "2023-01-03",
+      "eligible": 84,
+      "passed_screen": 54,
+      "chosen": 10,
+      "holdings": {
+        "GS": 0.1,
+        "MCD": 0.1,
+        "MRK": 0.1,
+        "RTX": 0.1,
+        "KO": 0.1,
+        "WFC": 0.1,
+        "FCX": 0.1,
+        "COP": 0.1,
+        "PEP": 0.1,
+        "TMO": 0.1
+      }
+    },
+    {
+      "date": "2023-04-03",
+      "eligible": 83,
+      "passed_screen": 41,
+      "chosen": 10,
+      "holdings": {
+        "MSFT": 0.1,
+        "XOM": 0.1,
+        "MRK": 0.1,
+        "CSCO": 0.1,
+        "PFE": 0.1,
+        "IBM": 0.1,
+        "HD": 0.1,
+        "DELIST_08": 0.1,
+        "PEP": 0.1,
+        "AXP": 0.1
+      }
+    },
+    {
+      "date": "2023-07-03",
+      "eligible": 83,
+      "passed_screen": 52,
+      "chosen": 10,
+      "holdings": {
+        "GS": 0.1,
+        "MSFT": 0.1,
+        "BLK": 0.1,
+        "ADBE": 0.1,
+        "CSCO": 0.1,
+        "CVX": 0.1,
+        "SO": 0.1,
+        "MRK": 0.1,
+        "PEP": 0.1,
+        "LOW": 0.1
+      }
+    },
+    {
+      "date": "2023-10-02",
+      "eligible": 83,
+      "passed_screen": 28,
+      "chosen": 10,
+      "holdings": {
+        "BLK": 0.1,
+        "GS": 0.1,
+        "DELIST_08": 0.1,
+        "AXP": 0.1,
+        "ADBE": 0.1,
+        "DIS": 0.1,
+        "KO": 0.1,
+        "IBM": 0.1,
+        "DUK": 0.1,
+        "AMGN": 0.1
+      }
+    },
+    {
+      "date": "2024-01-02",
+      "eligible": 82,
+      "passed_screen": 55,
+      "chosen": 10,
+      "holdings": {
+        "BLK": 0.1,
+        "GS": 0.1,
+        "WFC": 0.1,
+        "MSFT": 0.1,
+        "NFLX": 0.1,
+        "PM": 0.1,
+        "DUK": 0.1,
+        "ADBE": 0.1,
+        "TMUS": 0.1,
+        "CSCO": 0.1
+      }
+    },
+    {
+      "date": "2024-04-01",
+      "eligible": 82,
+      "passed_screen": 52,
+      "chosen": 10,
+      "holdings": {
+        "BLK": 0.1,
+        "MA": 0.1,
+        "ADBE": 0.1,
+        "DUK": 0.1,
+        "NFLX": 0.1,
+        "TMUS": 0.1,
+        "AXP": 0.1,
+        "ORCL": 0.1,
+        "UNP": 0.1,
+        "LOW": 0.1
+      }
+    },
+    {
+      "date": "2024-07-01",
+      "eligible": 82,
+      "passed_screen": 41,
+      "chosen": 10,
+      "holdings": {
+        "DUK": 0.1,
+        "MSFT": 0.1,
+        "BLK": 0.1,
+        "COP": 0.1,
+        "ABBV": 0.1,
+        "WFC": 0.1,
+        "AXP": 0.1,
+        "ORCL": 0.1,
+        "CSCO": 0.1,
+        "SLB": 0.1
+      }
+    },
+    {
+      "date": "2024-10-01",
+      "eligible": 81,
+      "passed_screen": 44,
+      "chosen": 10,
+      "holdings": {
+        "BLK": 0.1,
+        "MA": 0.1,
+        "WFC": 0.1,
+        "TMUS": 0.1,
+        "UNP": 0.1,
+        "HD": 0.1,
+        "BA": 0.1,
+        "IBM": 0.1,
+        "QCOM": 0.1,
+        "SO": 0.1
+      }
+    },
+    {
+      "date": "2025-01-02",
+      "eligible": 81,
+      "passed_screen": 32,
+      "chosen": 10,
+      "holdings": {
+        "MSFT": 0.1,
+        "BLK": 0.1,
+        "MA": 0.1,
+        "SPGI": 0.1,
+        "ADBE": 0.1,
+        "PFE": 0.1,
+        "COST": 0.1,
+        "MCD": 0.1,
+        "QCOM": 0.1,
+        "META": 0.1
+      }
+    },
+    {
+      "date": "2025-04-01",
+      "eligible": 81,
+      "passed_screen": 36,
+      "chosen": 10,
+      "holdings": {
+        "BA": 0.1,
+        "COP": 0.1,
+        "PFE": 0.1,
+        "DUK": 0.1,
+        "COST": 0.1,
+        "LMT": 0.1,
+        "INTC": 0.1,
+        "APD": 0.1,
+        "BLK": 0.1,
+        "EOG": 0.1
+      }
+    },
+    {
+      "date": "2025-07-01",
+      "eligible": 80,
+      "passed_screen": 49,
+      "chosen": 10,
+      "holdings": {
+        "IBM": 0.1,
+        "MSFT": 0.1,
+        "BA": 0.1,
+        "ABBV": 0.1,
+        "MA": 0.1,
+        "SPGI": 0.1,
+        "COST": 0.1,
+        "MCD": 0.1,
+        "ADBE": 0.1,
+        "UNP": 0.1
+      }
+    },
+    {
+      "date": "2025-10-01",
+      "eligible": 80,
+      "passed_screen": 45,
+      "chosen": 10,
+      "holdings": {
+        "ADBE": 0.1,
+        "MSFT": 0.1,
+        "MA": 0.1,
+        "ABBV": 0.1,
+        "FCX": 0.1,
+        "COST": 0.1,
+        "WFC": 0.1,
+        "MCD": 0.1,
+        "GOOGL": 0.1,
+        "AAPL": 0.1
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "eligible": 80,
+      "passed_screen": 43,
+      "chosen": 10,
+      "holdings": {
+        "MSFT": 0.1,
+        "ABBV": 0.1,
+        "SPGI": 0.1,
+        "MA": 0.1,
+        "WFC": 0.1,
+        "MCD": 0.1,
+        "INTC": 0.1,
+        "JNJ": 0.1,
+        "ADBE": 0.1,
+        "NKE": 0.1
+      }
+    },
+    {
+      "date": "2026-04-01",
+      "eligible": 80,
+      "passed_screen": 27,
+      "chosen": 10,
+      "holdings": {
+        "FCX": 0.1,
+        "GOOGL": 0.1,
+        "BKNG": 0.1,
+        "LMT": 0.1,
+        "UNP": 0.1,
+        "LIN": 0.1,
+        "JNJ": 0.1,
+        "GE": 0.1,
+        "CMCSA": 0.1,
+        "T": 0.1
+      }
+    }
+  ]
+}
